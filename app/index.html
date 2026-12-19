@@ -1,0 +1,55 @@
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link rel="stylesheet" type="text/css" href="theme/Aero/Aero.css" />
+<link rel="stylesheet" type="text/css" href="theme/Aero/widgets.css" />
+<script src="script/clarity.js"></script>
+<script src="script/IPple.js"></script>
+<script src="program/main.js"></script>
+<script src="program/adb.js"></script>
+<script src="program/IP.js"></script>
+<script>
+	window.webapp.renew(false);
+	window.webapp.circle(false);
+	window.webapp.erect(true);
+	window.webapp.video(true);
+</script>
+</head>
+<body>
+<p class="head">ADB Auto Detect</p>
+<div class="card">
+<p class="sector">扫描设置</p>
+<div class="box">
+<div class="boxcontent"><b>网段</b><p class="intro">扫描此网段的设备。自动探测或手动输入指定</p></div>
+<div class="boxright"><div class="inline"><div class="pspace"></div><input id="subnet" type="text" autocomplete="off" placeholder="如 192.168.1"></div></div>
+</div><br/>
+<div class="box">
+<div class="boxcontent"><b>操作</b><p class="intro">扫描当前局域网所有设备位于9093端口的Web服务与位于5555端口的ADB服务</p></div>
+<div class="boxright"><div class="inline"><div class="pspace"></div><button id="toggle" type="button">开始扫描</button></div></div>
+</div><br/>
+<div class="box">
+<div class="boxcontent"><b>状态</b><p class="intro" id="status">未开始</p></div>
+<div class="boxright"><div class="inline"><div class="pspace"></div><span id="count">0/254</span><div class="pspace"></div><progress id="bar" value="0" max="254"></progress></div></div>
+</div><br/>
+<p class="sector">扫描结果</p>
+<p class="intro" id="tally"></p>
+<table>
+<thead><tr><th>已知设备</th><th>Web服务</th><th>5555 ADB</th><th>Web控制台入口</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<hr/>
+<p class="intro">9093端口的Web服务开放表示目标设备上的程序正在运行;5555 标记"开放"为直连或时序指纹实测确认,"开放(推断)"表示可能由该程序开启过ADB,"关闭"表示未检测到。5555端口服务的“开放”探测结果并不准确。结果仅包含存活的地址。</p>
+</div>
+<br/><br/>
+<label>切换页面主题<input type="checkbox" class="switch" id="theme-switch"></label>
+<br/><br/><br/><br/>
+
+
+
+
+
+
+<!-- <script src="theme/display_script/displays.js"></script> -->
+</body>
+</html>
